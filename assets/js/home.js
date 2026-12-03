@@ -75,3 +75,20 @@
   wheel.classList.remove("is-resetting");
   start();
 })();
+
+/* Home page: keep the "peer-reviewed publications" number on the Research card
+   in step with the Research page. Counts the entries in its first section
+   (journal articles and published abstracts), leaving out preprints. The
+   number written in the page stays if the Research page can't be loaded. */
+(function () {
+  var el = document.querySelector("[data-pub-count]");
+  if (!el || !window.fetch || !window.DOMParser) return;
+  fetch("research.html")
+    .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+    .then(function (text) {
+      var doc = new DOMParser().parseFromString(text, "text/html");
+      var n = doc.querySelectorAll('.pubs-group[data-group="publications"] .pubs-list > li:not([data-kind="preprint"])').length;
+      if (n > 0) el.textContent = String(n);
+    })
+    .catch(function () {});
+})();
