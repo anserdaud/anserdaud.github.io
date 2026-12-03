@@ -332,27 +332,13 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 14px 12px 12px;
+  padding: 18px 12px 12px;
   background: #fff;
   border-radius: 14px;
   box-shadow: 0 8px 22px rgba(0, 0, 0, .35);
 }
-.highlight-label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 0 0 10px;
-  font-family: var(--font-head);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  color: #b4572a;
-  white-space: nowrap;
-}
-.highlight-label::after { content: ""; flex: 1; order: 1; margin-left: 4px; border-top: 1px solid #e4e6ea; }
-/* cards that link somewhere: arrow at the end of the label line, whole card clickable */
-.highlight-arrow { order: 2; display: inline-flex; margin-left: 6px; color: #b4572a; transition: transform .2s ease; }
+/* cards that link somewhere: small arrow in the top-right corner, whole card clickable */
+.highlight-arrow { position: absolute; top: 11px; right: 11px; display: inline-flex; color: #b4572a; transition: transform .2s ease; }
 .highlight-arrow svg { width: 9px; height: 9px; }
 .highlight-logos {
   display: flex;
